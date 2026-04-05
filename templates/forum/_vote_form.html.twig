@@ -1,0 +1,15 @@
+{# publication, vote_counts, user_vote (VoteType|null), back: 'index'|'show' #}
+<form method="post" action="{{ path('forum_publication_vote', {id: publication.id}) }}" class="d-inline-flex align-items-center gap-1 flex-wrap">
+    <input type="hidden" name="_token" value="{{ csrf_token('forum_vote') }}">
+    <input type="hidden" name="back" value="{{ back }}">
+    <button type="submit" name="reaction" value="like"
+            class="btn btn-sm btn-outline-secondary {% if user_vote is defined and user_vote and user_vote.value == 'like' %}btn-like-active{% endif %}"
+            title="J’aime">
+        <i class="bi bi-hand-thumbs-up-fill me-1"></i>{{ vote_counts.like ?? 0 }}
+    </button>
+    <button type="submit" name="reaction" value="dislike"
+            class="btn btn-sm btn-outline-secondary {% if user_vote is defined and user_vote and user_vote.value == 'dislike' %}btn-dislike-active{% endif %}"
+            title="Je n’aime pas">
+        <i class="bi bi-hand-thumbs-down-fill me-1"></i>{{ vote_counts.dislike ?? 0 }}
+    </button>
+</form>

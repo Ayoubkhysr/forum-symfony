@@ -1,0 +1,129 @@
+/* WorkHive — coquille forum (tokens alignés admin) */
+:root {
+    --wh-sidebar-bg: #031a81;
+    --wh-accent: #e8302a;
+    --wh-page-bg: #f4f6fb;
+    --wh-card-border: #e2e8f0;
+    --wh-text-muted: #64748b;
+    --wh-like: #198754;
+    --wh-dislike: #dc3545;
+    --wh-sidebar-width: 260px;
+}
+
+html,
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 0.9rem;
+    background: var(--wh-page-bg);
+    min-height: 100vh;
+}
+
+.layout-shell {
+    min-height: 100vh;
+}
+
+.sidebar-wh {
+    width: var(--wh-sidebar-width);
+    min-height: 100vh;
+    background: var(--wh-sidebar-bg);
+    color: #e8ecff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1040;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-wh .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.88rem;
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    margin-bottom: 2px;
+}
+
+.sidebar-wh .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.sidebar-wh .nav-link.active {
+    background: var(--wh-accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+.sidebar-wh .brand-title {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-size: 1.05rem;
+}
+
+.sidebar-wh .brand-sub {
+    font-size: 0.78rem;
+    opacity: 0.85;
+}
+
+.main-wrap {
+    margin-left: var(--wh-sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar-wh {
+    background: #fff;
+    border-bottom: 1px solid var(--wh-card-border);
+    padding: 0.65rem 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.content-wh {
+    flex: 1;
+    padding: 1.25rem 1.5rem 2rem;
+}
+
+.card-wh {
+    background: #fff;
+    border: 1px solid var(--wh-card-border);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1030;
+}
+
+body.sidebar-open .sidebar-backdrop {
+    display: block;
+}
+
+@media (max-width: 767.98px) {
+    .sidebar-wh {
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-open .sidebar-wh {
+        transform: translateX(0);
+    }
+
+    .main-wrap {
+        margin-left: 0;
+    }
+}
+
+.btn-like-active {
+    color: var(--wh-like) !important;
+    border-color: var(--wh-like) !important;
+}
+
+.btn-dislike-active {
+    color: var(--wh-dislike) !important;
+    border-color: var(--wh-dislike) !important;
+}

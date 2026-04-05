@@ -1,0 +1,57 @@
+{% extends 'base_forum.html.twig' %}
+
+{% block title %}{{ publication.title ?: 'Publication' }} — WorkHive{% endblock %}
+{% block topbar_title %}Détail de la publication{% endblock %}
+
+{% block body %}
+    <div class="mb-3">
+        <a href="{{ path('forum_index') }}" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Retour au fil</a>
+    </div>
+
+    <article class="card-wh p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+            <div>
+                <h1 class="h4 mb-2">{{ publication.title ?: 'Sans titre' }}</h1>
+                <div class="small text-muted">
+                    Par <strong>{{ publication.author.displayName }}</strong>
+                    · {{ publication.createdAt|date('d/m/Y H:i') }}
+                </div>
+            </div>
+            {% include 'forum/_vote_form.html.twig' with {
+                publication: publication,
+                vote_counts: vote_counts,
+                user_vote: user_vote,
+                back: 'show'
+            } %}
+        </div>
+        <div class="mt-3 text-body" style="white-space: pre-wrap;">{{ publication.body }}</div>
+    </article>
+
+    <section class="mb-3">
+        <h2 class="h5 mb-3">Commentaires <span class="text-muted small">(plus récents en premier)</span></h2>
+
+        <div class="card-wh p-4 mb-4" style="max-width: 720px;">
+            {{ form_start(comment_form) }}
+            {{ form_row(comment_form.body) }}
+            <button type="submit" class="btn btn-sm text-white" style="background: var(--wh-accent);">Envoyer le commentaire</button>
+            {{ form_end(comment_form) }}
+        </div>
+
+        {% if commentaires is empty %}
+            <div class="card-wh p-4 text-center text-secondary">
+                <i class="bi bi-chat-dots me-1"></i>Aucun commentaire. Soyez le premier à réagir.
+            </div>
+        {% else %}
+            <ul class="list-unstyled vstack gap-3">
+                {% for c in commentaires %}
+                    <li class="card-wh p-3">
+                        <div class="small text-muted mb-1">
+                            <strong>{{ c.author.displayName }}</strong> · {{ c.createdAt|date('d/m/Y H:i') }}
+                        </div>
+                        <div style="white-space: pre-wrap;">{{ c.body }}</div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+{% endblock %}
